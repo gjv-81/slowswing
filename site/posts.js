@@ -11,6 +11,127 @@
 //     (it just defines POSTS; nothing else runs).
 const POSTS = [
   {
+    slug:'spy-200-day-bounce', cat:{label:'Note', cls:'note'}, icon:'📊', sample:false,
+    published:true,
+    author:'GJ Singh', date:'Nov 29, 2026', read:'7 min read',
+    title:`SPY is back at its 200 day average. Here is what happened the last 22 times.`,
+    sub:`Here is what happened the last 22 times.`,
+    excerpt:`On 20 November the market was 11.5% off its high. A week later it had bounced almost all the way back. We looked at every time this has happened since 1994. Then we looked at the eight cases that actually resemble this one.`,
+    body:`<style>
+.spypost table{border-collapse:collapse; width:100%; margin:20px 0; font-size:14.5px}
+.spypost th,.spypost td{padding:9px 12px; border-bottom:1px solid #e2e8f0; text-align:left}
+.spypost th{font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#64748b; font-weight:800}
+.spypost td.v{font-weight:700}
+.spypost .good{color:#166534; font-weight:800}
+.spypost .bad{color:#b91c1c; font-weight:800}
+.spypost .big{font-size:17px; font-weight:800}
+.spypost mark.hl{background:#fef3c7; color:inherit; font-weight:700; padding:2px 4px; border-radius:3px; -webkit-box-decoration-break:clone; box-decoration-break:clone}
+.spypost .tscroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:20px 0}
+.spypost .tscroll table{margin:0; min-width:460px}
+@media (max-width:560px){.spypost th,.spypost td{padding:8px 9px; font-size:13.5px} .spypost .tscroll table{min-width:0}}
+</style>
+<div class="spypost">
+  <p>On 20 November SPY closed at 690. That was 11.5% below its October high. It was also 5.5% below its 200 day average.</p>
+
+  <p>By Friday it was back to 728. That is just under the average. The market is still up about 7% for the year.</p>
+
+  <p>So the question is the obvious one. Is the low in? Or do we go back and test it?</p>
+
+  <p>We looked at every similar case since 1994.</p>
+
+  <h2>Most dips below the average are nothing</h2>
+
+  <p>Since 1994, SPY has dropped below its 200 day average 39 times.</p>
+
+  <p>Most of those were small. In 21 of the 39, price never got more than 3% below the line. The typical dip was over in about three weeks.</p>
+
+  <p>The deeper ones behaved differently. Once SPY was 3% below the average, it fell at least 5 more points in 11 of 18 cases.</p>
+
+  <p>So a stretched market is not a market about to turn. More often it has just got more stretched.</p>
+
+  <h2>Deeper lows led to bigger rebounds</h2>
+
+  <p>We measured the 60 trading days after the lowest day of each dip.</p>
+
+  <div class="tscroll">
+  <table>
+    <tr><th>How deep the low was</th><th>Dips</th><th>Average gain over the next 60 days</th></tr>
+    <tr><td>Within 3% of the average</td><td class="v">21</td><td class="v good">+6.9%</td></tr>
+    <tr><td>3% to 10% below</td><td class="v">9</td><td class="v good">+10.5%</td></tr>
+    <tr><td>More than 10% below</td><td class="v">8</td><td class="v good">+16.1%</td></tr>
+  </table>
+  </div>
+
+  <p>There is a catch. Nobody rings a bell on the lowest day. You only know which row you were in later.</p>
+
+  <h2>The 22 cases that match today</h2>
+
+  <p>Here is the test we can actually use. SPY closes 5% or more below its 200 day average. Then it climbs back to within 1% of it.</p>
+
+  <p>That is where we are now. It has happened 22 times before.</p>
+
+  <table>
+    <tr><th>What happened over the next 60 days</th><th>Cases</th></tr>
+    <tr><td>Never came near the earlier low again</td><td class="v">15</td></tr>
+    <tr><td>Came close to the low and held</td><td class="v">1</td></tr>
+    <tr><td>Closed below the earlier low</td><td class="v bad">6</td></tr>
+  </table>
+
+  <p>That table answers one question. Did the low survive?</p>
+
+  <p>Sixty days after the bounce, the median case gained <b>+5.8%</b>. The average gained <b>+2.6%</b>. Most outcomes were fine. A few were bad enough to drag the average down by half.</p>
+
+  <p>Two things are worth noticing.</p>
+
+  <p>The clean retest, where price returns to the low and holds, almost never happened. One case out of 22. Usually the low was just left behind. When it was not, price went straight through it.</p>
+
+  <p><mark class="hl">And all six failures came in bear markets. 2000, 2002, 2008 and 2022.</mark></p>
+
+  <h2>The part that applies to us</h2>
+
+  <p>This bounce was fast. The dip was shallow. Those two things matter.</p>
+
+  <p>The November low is only <b>5.3%</b> below Friday&rsquo;s close. In the past 22 cases the low was usually about <b>9%</b> away by this point.</p>
+
+  <p>Now put that next to one more number. After those bounces, the median worst dip over the next 60 days was <b>5.0%</b>.</p>
+
+  <p>So an ordinary pullback, the kind that happened in half of all cases, would take SPY right back to the November low. In most of the historical cases, the same ordinary pullback did not come close to the low.</p>
+
+  <p>That is why we narrowed the sample. We kept only the cases where the low was near, like it is now.</p>
+
+  <p>There are eight.</p>
+
+  <table>
+    <tr><th>Broke the low</th><th>Held</th></tr>
+    <tr><td class="bad">October 2000</td><td class="good">July 2010</td></tr>
+    <tr><td class="bad">March 2002</td><td class="good">September 2010</td></tr>
+    <tr><td class="bad">May 2002</td><td class="good">November 2011</td></tr>
+    <tr><td class="bad">March 2022</td><td class="good">January 2023</td></tr>
+  </table>
+
+  <p class="big">Four and four.</p>
+
+  <p>Same shape on the chart. Same distance to the low. Half made a new low. Half did not.</p>
+
+  <p>On the bounce day itself, the four that failed looked like the four that worked.</p>
+
+  <h2>What we take from it</h2>
+
+  <p><b>The lean is up.</b> Across all 22 cases the odds favoured higher prices two months later. Deeper lows produced bigger rebounds.</p>
+
+  <p><b>The lean is thinner than it looks.</b> Narrow it to the eight cases that resemble today and it is a coin flip. The failures were 2000, 2002 and 2022.</p>
+
+  <p>We also tested the opposite trade. Go short whenever SPY is below its 200 day average. Over 33 years that lost about 3% a year. <b>Simply holding gained about 12% a year. Being bearish because price is under a line has been expensive.</b></p>
+
+  <p>A normal pullback after these bounces was about 5%. The low is 5.3% away. So a normal pullback would land right on it.</p>
+
+  <p><b>Size your positions so that would not force your hand.</b></p>
+
+  <p>Nothing changes on the board. The model does not read any of this. It keeps scoring the same way it always has. The market dial has been red since the week of 16 November.</p>
+</div>`,
+    foot:`Educational research, not advice. This is our own research on past prices. It describes what happened, not what will happen. Returns include dividends. Figures are as of the close on 27 November 2026. Twenty two cases is a small sample. Several of them sit inside the same bear market, so they are not independent. The group of eight was chosen after looking at the data. The Slow Swing is not a broker-dealer or investment adviser.`
+  },
+  {
     slug:'red-market-history', cat:{label:'Note', cls:'note'}, icon:'🚦', sample:false,
     published:true,
     author:'GJ Singh', date:'Nov 27, 2026', read:'5 min read',

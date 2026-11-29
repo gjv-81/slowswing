@@ -704,6 +704,8 @@
   .btag.note{background:rgba(29,78,216,.1); color:var(--cruise)}
   .btag.start{background:rgba(201,138,18,.13); color:var(--gold)}
   .bcard h3{font-size:18px; line-height:1.3; letter-spacing:-.01em; margin:0 0 8px; color:var(--ink)}
+  .tsub{display:block; font-size:.62em; line-height:1.3; font-weight:700; letter-spacing:-.005em; margin-top:.4em; opacity:.82}
+  .bcard h3 .tsub{font-size:.82em; margin-top:.25em}
   .bcard .bex{font-size:13.5px; color:var(--muted); line-height:1.5; flex:1}
   .bmeta{font-size:12px; color:var(--faint); margin-top:14px; display:flex; gap:8px; align-items:center; flex-wrap:wrap}
   .bmeta .dot{width:3px; height:3px; border-radius:50%; background:var(--faint)}
@@ -2649,11 +2651,14 @@ const BLOG_FOOT = 'Educational research, not advice. Past or hypothetical behavi
 // POSTS is defined in posts.js (loaded before this script). Do not put posts here.
 let curCat = 'All';
 function _bmeta(p){ return '<span>'+p.author+'</span><span class="dot"></span><span>'+p.date+'</span><span class="dot"></span><span>'+p.read+'</span>'; }
+// Optional two-line title: when a post has `sub` and its title ends with it, the tail is shown
+// on its own line, smaller. The full `title` stays intact for email subjects and links.
+function _ptitle(p){ return (p.sub && p.title.slice(-p.sub.length)===p.sub) ? p.title.slice(0,-p.sub.length).trim()+'<span class="tsub">'+p.sub+'</span>' : p.title; }
 function _postCard(p, featured){
   if(featured){
-    return '<div class="blog-featured" data-post="'+p.slug+'"><div class="bf-side"><span class="btag '+p.cat.cls+'">'+p.cat.label+'</span><h2>'+p.title+'</h2><p class="bex">'+p.excerpt+'</p><div class="bmeta">'+_bmeta(p)+'</div></div><div class="bf-art">'+(p.icon||'📈')+'</div></div>';
+    return '<div class="blog-featured" data-post="'+p.slug+'"><div class="bf-side"><span class="btag '+p.cat.cls+'">'+p.cat.label+'</span><h2>'+_ptitle(p)+'</h2><p class="bex">'+p.excerpt+'</p><div class="bmeta">'+_bmeta(p)+'</div></div><div class="bf-art">'+(p.icon||'📈')+'</div></div>';
   }
-  return '<div class="bcard" data-post="'+p.slug+'"><span class="btag '+p.cat.cls+'">'+p.cat.label+'</span><h3>'+p.title+'</h3><div class="bex">'+p.excerpt+'</div><div class="bmeta">'+_bmeta(p)+'</div></div>';
+  return '<div class="bcard" data-post="'+p.slug+'"><span class="btag '+p.cat.cls+'">'+p.cat.label+'</span><h3>'+_ptitle(p)+'</h3><div class="bex">'+p.excerpt+'</div><div class="bmeta">'+_bmeta(p)+'</div></div>';
 }
 // PUBLISH GATE (2026-10-28). A post goes live ONLY with an explicit
 // `published: true` in its posts.js entry. Being in the file is not enough —
@@ -2727,7 +2732,7 @@ function openPost(slug){
   document.getElementById('blogPost').innerHTML=
     '<div class="article"><div class="blog-back" data-blogback>← All posts</div>'+
     (p.sample?'<div class="samplebar">✎ <b>Sample post</b> — a template that shows the format and tone. Replace it with your own write-up when you\'re ready.</div>':'')+
-    '<span class="btag '+p.cat.cls+'">'+p.cat.label+'</span><h1>'+p.title+'</h1>'+
+    '<span class="btag '+p.cat.cls+'">'+p.cat.label+'</span><h1>'+_ptitle(p)+'</h1>'+
     '<div class="article-meta">'+_bmeta(p)+'</div>'+
     '<div class="article-body">'+p.body+'</div>'+
     '<div class="notadvice">'+(p.foot||BLOG_FOOT)+'</div></div>';
