@@ -871,7 +871,7 @@
       <div class="muted" style="font-size:14.5px; margin-top:8px">Traders who take 5% and move on, and traders who ride a trailing stop, both use this board.</div>
       <div style="font-size:12px; color:var(--faint); margin-top:12px; letter-spacing:.02em" id="statAsOf">Restated monthly</div>
     </div>
-    <p class="faint" style="font-size:11.5px; margin:14px auto 0; max-width:94ch; text-align:center">Hypothetical peak (maximum favorable move) across all <b><span id="statN">—</span> published setups</b> that completed their 4-week window by <b><span id="statDate">—</span></b>, each measured over the four weeks from the day it was added — a level the price touched, not returns earned, not advice. Updated on the last trading day of each month. S&amp;P comparison: every current constituent measured over exactly the same four weeks as each setup — it reads high (today's members are the survivors), which works against us. Month by month on the <a data-nav="track" data-scroll="trackMonthly" style="color:var(--primary); font-weight:600">Track Record</a>.</p>
+    <p class="faint" style="font-size:11.5px; margin:14px auto 0; max-width:94ch; text-align:center">Hypothetical peak (maximum favorable move) across all <b><span id="statN">—</span> published setups</b> that completed their 4-week window by <b><span id="statDate">—</span></b>, each measured over the four weeks from the day it was added — a level the price touched, not returns earned, not advice. <span id="statBeyond"></span>Updated on the last trading day of each month. S&amp;P comparison: every current constituent measured over exactly the same four weeks as each setup — it reads high (today's members are the survivors), which works against us. Month by month on the <a data-nav="track" data-scroll="trackMonthly" style="color:var(--primary); font-weight:600">Track Record</a>.</p>
   </div></section>
 
 
@@ -2482,6 +2482,8 @@ function renderHeadline(){
   if(c.idx4_p5!=null&&c.w4_p5!=null){ set('baseP5', String(Math.round(c.idx4_p5))); set('baseP10', String(Math.round(c.idx4_p10))); set('baseMonths', 'as of '+fmtFeedDate(snap.as_of)); }
   else if(c.idx_p5!=null){ set('baseP5', String(Math.round(c.idx_p5))); set('baseP10', String(Math.round(c.idx_p10))); set('baseMonths', 'as of '+fmtFeedDate(snap.as_of)); }
   else { const sm=sameMonthsBaseline(); if(sm){ set('baseP5', String(Math.round(sm.p5))); set('baseP10', String(Math.round(sm.p10))); set('baseMonths', sm.months.length>1?`${sm.months[0]} – ${sm.months[sm.months.length-1]}`:(sm.months[0]||'')); } }
+  // fine print: the open-ended figure, for setups given longer than four weeks (GJ, 2026-12-01)
+  if(c.w4_p5!=null&&c.p5!=null){ set('statBeyond', `<b style="color:var(--body)">Beyond four weeks:</b> measured from the day each was added through ${fmtFeedDate(snap.as_of)} instead, <b style="color:var(--body)">${Math.round(c.p5)}%</b> had touched +5% and <b style="color:var(--body)">${Math.round(c.p10)}%</b> had touched +10%`+(c.idx_p5!=null?` (typical S&amp;P 500 stock over the same days: ${Math.round(c.idx_p5)}% and ${Math.round(c.idx_p10)}%)`:'')+`. `); }
   set('statN', String(c.n)); set('statDate', fmtFeedDate(snap.as_of));
   set('statAsOf', `As of <b style="color:var(--body)">${fmtFeedDate(snap.as_of)}</b> · restated monthly · next update ${fmtFeedDate(nextMonthEnd(snap.as_of))}`);
 }
