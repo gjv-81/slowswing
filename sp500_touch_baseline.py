@@ -93,11 +93,11 @@ def month_stats(frames, ym):
 
 def month_complete(frames, ym):
     """True when SPY (or the bulk of names) has traded the month's last session."""
-    spy = frames.get("SPY") or next(iter(frames.values()))
+    spy = frames["SPY"] if "SPY" in frames else next(iter(frames.values()))
     last = spy.index.max()
     y, m = map(int, ym.split("-"))
     nxt = dt.date(y + (m == 12), (m % 12) + 1, 1)
-    return last.date() >= pd.Timestamp(nxt).date() - pd.tseries.offsets.BDay(1)
+    return pd.Timestamp(last.date()) >= pd.Timestamp(nxt) - pd.tseries.offsets.BDay(1)
 
 
 def same_windows(frames, hist):
