@@ -128,6 +128,17 @@ def same_windows(frames, hist):
             return
         m = np.mean(vals, axis=0)
         block.update({"idx_p5": round(float(m[0]), 1), "idx_p10": round(float(m[1]), 1), "idx_p20": round(float(m[2]), 1), "idx_n": len(vals)})
+        # Home-page balloons (GJ, 2026-12-01): the same setups over EXACTLY their first four weeks
+        # (entry day -> entry + 28 calendar days), ours and the index alike. Every setup in a block has
+        # finished that window, so these figures do not move once written.
+        w4 = lambda e: min(e.date() + build_stats.WINDOW, asof)
+        pk = np.array([build_stats.peak_asof(r, w4(r.entry_date))[0] for r in g.itertuples()])
+        block.update({"w4_p5": round(float((pk >= 5).mean() * 100), 1), "w4_p10": round(float((pk >= 10).mean() * 100), 1),
+                      "w4_p20": round(float((pk >= 20).mean() * 100), 1)})
+        v4 = [v for v in (idx_touch(e, w4(e)) for e in g["entry_date"]) if v is not None]
+        if v4:
+            m4 = np.mean(v4, axis=0)
+            block.update({"idx4_p5": round(float(m4[0]), 1), "idx4_p10": round(float(m4[1]), 1), "idx4_p20": round(float(m4[2]), 1)})
     for snap in hist.get("snapshots", []):
         asof = dt.date.fromisoformat(snap["as_of"])
         cum = df[completed <= asof]
@@ -135,7 +146,7 @@ def same_windows(frames, hist):
         fill(snap.get("cumulative"), cum, asof)
         fill(snap.get("month"), month, asof)
         c = snap.get("cumulative") or {}
-        print(f"  {snap['label']}: S&P same windows -> month {snap['month'].get('idx_p5') if snap.get('month') else None}/{snap['month'].get('idx_p10') if snap.get('month') else None}  cumulative {c.get('idx_p5')}/{c.get('idx_p10')} (n={c.get('idx_n')})")
+        print(f"  {snap['label']}: S&P same windows -> month {snap['month'].get('idx_p5') if snap.get('month') else None}/{snap['month'].get('idx_p10') if snap.get('month') else None}  cumulative {c.get('idx_p5')}/{c.get('idx_p10')} (n={c.get('idx_n')})  | first 4 weeks: ours {c.get('w4_p5')}/{c.get('w4_p10')} vs S&P {c.get('idx4_p5')}/{c.get('idx4_p10')}")
 
 
 def main(argv):
