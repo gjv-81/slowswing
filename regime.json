@@ -1,18 +1,18 @@
 {
-  "as_of": "2026-12-01",
+  "as_of": "2026-12-02",
   "spy": {
-    "price": 739.05,
+    "price": 738.86,
     "dial": "GREEN",
     "stretch": 1.0,
     "pctile": 9,
     "atr_dist": 0.5
   },
   "qqq": {
-    "price": 670.01,
+    "price": 666.26,
     "dial": "RED",
-    "stretch": -2.0,
-    "pctile": 7,
-    "atr_dist": -0.7
+    "stretch": -2.6,
+    "pctile": 6,
+    "atr_dist": -0.9
   },
   "dial": "GREEN",
   "state": "GREEN",
