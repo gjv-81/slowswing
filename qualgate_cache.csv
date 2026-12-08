@@ -163,10 +163,10 @@ NET,FAIL,SPECULATIVE,FAIL/SPEC,48.1,2026-11-09,1.1,0.268,4,14.29,0.2,-9.6,2.41,-
 NFLX,PASS,CORE,PASS,82.8,2026-11-30,1.1,0.394,7,7.96,3.7,17.4,0.54,29.5,Communication Services,mature / stable,
 NKE,PASS,CORE,PASS,68.4,2026-12-03,1.1,0.518,4,3.27,4.1,75.9,0.74,8.2,Consumer Cyclical,mature / stable,
 NOW,PASS,CORE,PASS,71.2,2026-11-26,1.1,0.395,4,5.47,4.7,99.3,0.19,13.7,Technology,mature / stable,
-NRG,FAIL,CORE,FAIL,42.2,2026-11-07,1.1,0.204,5,1.98,4.1,2.5,9.89,6.3,Utilities,mature / stable,
+NRG,FAIL,CORE,FAIL,41.8,2026-12-08,1.1,0.204,5,2.01,3.8,2.5,9.89,6.4,Utilities,mature / stable,
 NTAP,PASS,CORE,PASS,83.0,2026-11-26,1.1,0.456,8,3.47,5.8,16.1,2.02,24.5,Technology,mature / stable,
 NTR,WATCH,CORE,WATCH,58.2,2026-08-25,1.1,0.16,8,1.94,5.7,5.2,0.47,14.4,Basic Materials,mature / stable,
-NU,WATCH,GROWTH,WATCH/GS,60.3,2026-11-07,1.1,,4,,5.4,,0.17,,Financial Services,"rev +53%/yr, profitable",
+NU,WATCH,GROWTH,WATCH/GS,60.3,2026-12-08,1.1,,4,,5.4,,0.17,,Financial Services,"rev +53%/yr, profitable",
 NUE,WATCH,CORE,WATCH,55.6,2026-11-26,1.1,0.11,6,5.29,-0.3,16.1,0.34,8.2,Basic Materials,mature / stable,
 NVDA,PASS,GROWTH,PASS/GS,73.9,2026-11-20,1.1,0.742,4,41.58,3.2,547.1,0.07,60.4,Technology,"rev +65%/yr, profitable",
 NVO,WATCH,GROWTH,WATCH/GS,59.4,2026-11-26,1.1,0.461,5,2.11,16.1,32.0,0.67,41.3,Healthcare,"rev +20%/yr, profitable",
@@ -188,7 +188,7 @@ PENN,FAIL,LEVERAGED,FAIL/LEV,22.7,2026-11-26,1.1,0.165,5,0.34,-7.1,-1.0,6.15,3.9
 PINS,PASS,CORE,PASS,87.8,2026-11-26,1.1,0.615,6,10.75,11.1,2.9,0.06,7.6,Communication Services,mature / stable,
 PL,FAIL,GROWTH,FAIL/GS,15.7,2026-11-26,1.1,0.151,2,0.55,1.3,-69.5,2.45,-30.9,Industrials,"rev +26%/yr, not yet FCF-safe","Altman-Z 0.55 in distress zone (<1.81) | Piotroski F-score 2/9 (<=2, fundamentally weak)"
 PLNT,FAIL,LEVERAGED,FAIL/LEV,64.9,2026-11-20,1.1,0.222,7,1.24,5.8,3.9,-6.01,29.8,Consumer Cyclical,distress/leverage flag,Altman-Z 1.24 in distress zone (<1.81)
-PLTR,PASS,SPECULATIVE,PASS/SPEC,80.1,2026-11-07,1.1,0.414,8,165.6,0.5,6.2,0.03,31.6,Technology,pre-commercial (P/S 86),
+PLTR,PASS,SPECULATIVE,PASS/SPEC,79.9,2026-12-08,1.1,0.414,8,190.21,0.5,6.2,0.03,31.6,Technology,pre-commercial (P/S 99),
 PODD,PASS,GROWTH,PASS/GS,81.8,2026-12-03,1.1,0.608,6,5.13,3.8,6.7,0.63,17.5,Healthcare,"rev +31%/yr, profitable",
 POOL,PASS,DECLINING,PASS/DECL,73.7,2026-11-30,1.1,0.434,5,4.46,4.0,12.4,1.3,11.0,Industrials,revenue -0% YoY,
 PSKY,FAIL,NEW-IPO,FAIL/IPO,32.7,2026-11-26,1.1,0.188,4,0.78,4.4,-6.2,0.95,5.5,Communication Services,<3yr public history,Altman-Z 0.78 in distress zone (<1.81)
@@ -235,7 +235,7 @@ UPST,FAIL,GROWTH,FAIL/GS,9.7,2026-11-26,1.1,,3,,-9.7,,2.32,,Financial Services,"
 URI,FAIL,CORE,FAIL,47.3,2026-11-16,1.1,0.206,5,3.67,1.0,5.7,1.75,24.7,Industrials,mature / stable,
 VLO,WATCH,DECLINING,WATCH/DECL,62.0,2026-11-16,1.1,0.093,6,5.64,4.9,6.4,0.49,3.5,Energy,revenue -6% YoY,
 VRT,PASS,GROWTH,PASS/GS,67.7,2026-11-26,1.1,0.304,5,6.53,2.8,21.2,0.82,18.5,Industrials,"rev +28%/yr, profitable",
-VST,FAIL,LEVERAGED,FAIL/LEV,28.9,2026-11-07,1.1,0.14,5,1.21,3.1,2.1,3.94,12.0,Utilities,distress/leverage flag,Altman-Z 1.21 in distress zone (<1.81)
+VST,FAIL,LEVERAGED,FAIL/LEV,28.7,2026-12-08,1.1,0.14,5,1.25,3.0,2.1,3.94,12.0,Utilities,distress/leverage flag,Altman-Z 1.25 in distress zone (<1.81)
 WDAY,PASS,CORE,PASS,86.6,2026-12-03,1.1,0.4,8,3.2,6.8,9.9,0.49,10.7,Technology,mature / stable,
 WDC,PASS,GROWTH,PASS/GS,79.8,2026-11-26,1.1,0.455,6,16.71,3.4,61.0,0.12,35.6,Technology,"rev +36%/yr, profitable",
 WING,PASS,CORE,PASS,72.3,2026-11-26,1.1,0.489,6,2.81,2.6,7.6,-1.72,26.7,Consumer Cyclical,mature / stable,
