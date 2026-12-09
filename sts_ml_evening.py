@@ -42,11 +42,12 @@ EXCLUDE = {"SPY","QQQ","IWM","DIA","GLD","SLV","USO","SOXX","SMH","RSP",
            "XLU","XLV","XLY","UNG","UUP","FXI","KWEB"}
 # DEAL STOCKS (GJ, 2026-12-08): a company under an agreed takeover trades on the deal terms, not
 # on its own chart, so the model's score on it means nothing. Ticker -> announcement date.
-# Effect: (1) never scored again, so it cannot signal, be watched, or re-enter; (2) any book entry
-# dated AFTER the announcement is removed (it should never have qualified); earlier entries stay
-# in the record untouched. When the stock is delisted, move its CSV to daily_data_10y_retired/.
+# Effect: never scored again, so it cannot signal, be watched, or re-enter. Entries already in
+# the book are NOT touched — they stay and are tracked like any other position. When the stock
+# is delisted, move its CSV to daily_data_10y_retired/.
 #   ZS — CrowdStrike agreed to buy Zscaler on 2026-11-23 (all stock, 1.135 CRWD per ZS, not yet
-#        closed). ZS entered as a Sprinter on 2026-12-08; that entry is removed by rule (2).
+#        closed). ZS entered as a Sprinter on 2026-12-08; GJ chose to KEEP that entry (2026-12-08),
+#        so the earlier "remove entries dated after the announcement" rule was taken out.
 DEAL_STOCKS = {"ZS": "2026-11-23"}
 EXCLUDE |= set(DEAL_STOCKS)
 TELEGRAM_ENABLED = True
@@ -461,17 +462,6 @@ def main():
     trades = pd.read_csv(TRADES_CSV) if os.path.exists(TRADES_CSV) else \
              pd.DataFrame(columns=["entry_date","ticker","shares","entry_price",
                                    "score_at_entry","rs_at_entry","notes"])
-    # deal stocks: drop any entry made after the takeover was announced (see DEAL_STOCKS)
-    if len(trades) and DEAL_STOCKS:
-        _tk = trades["ticker"].astype(str)
-        _ed = pd.to_datetime(trades["entry_date"], errors="coerce")
-        _ann = _tk.map(lambda x: pd.Timestamp(DEAL_STOCKS[x]) if x in DEAL_STOCKS else pd.NaT)
-        _drop = _ann.notna() & (_ed > _ann)
-        if _drop.any():
-            print("Deal-stock rule: removed " + ", ".join(
-                f"{t} {str(d)[:10]}" for t, d in zip(_tk[_drop], trades.loc[_drop, "entry_date"])))
-            trades = trades[~_drop].reset_index(drop=True)
-            trades.to_csv(TRADES_CSV, index=False)
     known = set(trades["ticker"].astype(str))
     # last entry date + last setup/wr note per ticker (for upgrade detection)
     last_seen = {}
