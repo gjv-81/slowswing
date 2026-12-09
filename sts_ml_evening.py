@@ -40,6 +40,15 @@ MIN_PRICE   = 10.0
 EXCLUDE = {"SPY","QQQ","IWM","DIA","GLD","SLV","USO","SOXX","SMH","RSP",
            "TLT","HYG","ARKK","VOO","VTI","XLB","XLE","XLF","XLI","XLK",
            "XLU","XLV","XLY","UNG","UUP","FXI","KWEB"}
+# DEAL STOCKS (GJ, 2026-12-08): a company under an agreed takeover trades on the deal terms, not
+# on its own chart, so the model's score on it means nothing. Ticker -> announcement date.
+# Effect: (1) never scored again, so it cannot signal, be watched, or re-enter; (2) any book entry
+# dated AFTER the announcement is removed (it should never have qualified); earlier entries stay
+# in the record untouched. When the stock is delisted, move its CSV to daily_data_10y_retired/.
+#   ZS — CrowdStrike agreed to buy Zscaler on 2026-11-23 (all stock, 1.135 CRWD per ZS, not yet
+#        closed). ZS entered as a Sprinter on 2026-12-08; that entry is removed by rule (2).
+DEAL_STOCKS = {"ZS": "2026-11-23"}
+EXCLUDE |= set(DEAL_STOCKS)
 TELEGRAM_ENABLED = True
 # Telegram credentials live in .env (never in code — the code is in a git repo).
 #   TG_TOKEN=<bot token from @BotFather>
@@ -452,6 +461,17 @@ def main():
     trades = pd.read_csv(TRADES_CSV) if os.path.exists(TRADES_CSV) else \
              pd.DataFrame(columns=["entry_date","ticker","shares","entry_price",
                                    "score_at_entry","rs_at_entry","notes"])
+    # deal stocks: drop any entry made after the takeover was announced (see DEAL_STOCKS)
+    if len(trades) and DEAL_STOCKS:
+        _tk = trades["ticker"].astype(str)
+        _ed = pd.to_datetime(trades["entry_date"], errors="coerce")
+        _ann = _tk.map(lambda x: pd.Timestamp(DEAL_STOCKS[x]) if x in DEAL_STOCKS else pd.NaT)
+        _drop = _ann.notna() & (_ed > _ann)
+        if _drop.any():
+            print("Deal-stock rule: removed " + ", ".join(
+                f"{t} {str(d)[:10]}" for t, d in zip(_tk[_drop], trades.loc[_drop, "entry_date"])))
+            trades = trades[~_drop].reset_index(drop=True)
+            trades.to_csv(TRADES_CSV, index=False)
     known = set(trades["ticker"].astype(str))
     # last entry date + last setup/wr note per ticker (for upgrade detection)
     last_seen = {}
@@ -498,7 +518,7 @@ def main():
         return pd.isna(last_date) or (pd.Timestamp(today) - last_date).days >= REQUAL_COOLDOWN_DAYS
     for _, w in s2w.iterrows():
         t = str(w["ticker"])
-        if t not in data or not s2_door_open(t): continue
+        if t not in data or t in EXCLUDE or not s2_door_open(t): continue
         pb = pullback_pct(t)
         if pb == pb and S2_PB_LO <= pb <= S2_PB_HI:
             s2_entries.append(dict(ticker=t, score=float(w["score"]), rs=float(w["rs"]),
@@ -647,6 +667,8 @@ def main():
                 p = ln.split(",")
                 if len(p) >= 3:
                     t = p[0]
+                    if t in DEAL_STOCKS:
+                        continue                      # takeover target: not a real signal
                     if t in tonight_univ:
                         continue                      # universe section already shows it
                     if t in hist and pd.Timestamp(hist[t]) >= cutoff:
