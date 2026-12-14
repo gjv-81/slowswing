@@ -22,7 +22,7 @@ APA,WATCH,DECLINING,WATCH/DECL,59.8,2026-11-26,1.1,0.204,7,1.84,11.7,11.0,0.75,3
 ARE,FAIL,DECLINING,FAIL/DECL,40.3,2026-11-26,1.1,0.059,5,,18.8,-4.4,0.82,18.8,Real Estate,revenue -3% YoY,
 ARES,FAIL,GROWTH,FAIL/GS,46.3,2026-11-26,1.1,0.106,5,1.34,10.5,2.7,3.33,15.9,Financial Services,"rev +44%/yr, profitable",
 ARM,PASS,CORE,PASS,74.2,2026-11-26,1.1,0.448,6,44.8,0.5,8.2,0.06,18.5,Technology,mature / stable,
-ARWR,WATCH,GROWTH,WATCH/GS,64.5,2026-11-11,1.1,,5,4.69,2.3,1.6,0.79,11.9,Healthcare,"rev +51%/yr, not yet FCF-safe",
+ARWR,FAIL,LEVERAGED,FAIL/LEV,20.3,2026-12-14,1.1,0.258,1,0.15,-4.4,-6.7,19.88,-156.9,Healthcare,distress/leverage flag,"Altman-Z 0.15 in distress zone (<1.81) | Piotroski F-score 1/9 (<=2, fundamentally weak) | Operating margin negative (-156.9%) and FCF not positive | Interest coverage -6.7x < 1.0x and FCF not positive | Burning cash and unprofitable (FCF<0 and NI<0)"
 ASTS,FAIL,SPECULATIVE,FAIL/SPEC,17.8,2026-11-26,1.1,0.007,4,1.91,-14.7,-11.7,1.22,-405.7,Technology,pre-commercial (P/S 114),Operating margin negative (-405.7%) and FCF not positive | Interest coverage -11.7x < 1.0x and FCF not positive | Burning cash and unprofitable (FCF<0 and NI<0)
 AVAV,FAIL,GROWTH,FAIL/GS,21.3,2026-11-26,1.1,0.088,2,2.6,-3.5,-53.4,0.19,-3.6,Industrials,"rev +141%/yr, not yet FCF-safe","Piotroski F-score 2/9 (<=2, fundamentally weak) | Operating margin negative (-3.6%) and FCF not positive | Interest coverage -53.4x < 1.0x and FCF not positive | Burning cash and unprofitable (FCF<0 and NI<0)"
 AVB,FAIL,NEW-IPO,FAIL/IPO,30.3,2026-10-18,1.1,0.087,4,1.81,5.4,5.1,0.82,30.2,Real Estate,<3yr public history,
@@ -38,7 +38,7 @@ BROS,FAIL,GROWTH,FAIL/GS,40.8,2026-11-20,1.1,0.141,6,2.1,1.2,5.8,1.6,9.8,Consume
 BSX,PASS,CORE,PASS,77.6,2026-12-07,1.1,0.317,7,3.01,5.3,10.7,0.47,19.8,,mature / stable,
 BURL,PASS,CORE,PASS,67.5,2026-12-10,1.1,0.512,7,2.81,1.1,12.5,3.32,7.3,Consumer Cyclical,mature / stable,
 BX,WATCH,GROWTH,WATCH/GS,52.2,2026-12-10,1.1,,5,,5.1,,1.54,,Financial Services,"rev +20%/yr, profitable",
-CAG,FAIL,LEVERAGED,FAIL/LEV,37.3,2026-11-13,1.1,0.156,4,1.08,13.9,-3.7,1.14,11.2,Consumer Defensive,distress/leverage flag,Altman-Z 1.08 in distress zone (<1.81)
+CAG,FAIL,LEVERAGED,FAIL/LEV,37.3,2026-12-14,1.1,0.156,4,1.05,15.3,-3.7,1.14,11.2,Consumer Defensive,distress/leverage flag,Altman-Z 1.05 in distress zone (<1.81)
 CAT,WATCH,CORE,WATCH,63.5,2026-11-26,1.1,0.218,6,4.14,3.0,24.0,2.03,16.5,Industrials,mature / stable,
 CAVA,WATCH,CORE,WATCH,53.3,2026-11-26,1.1,0.214,4,7.74,0.4,5.3,0.6,6.7,Consumer Cyclical,mature / stable,
 CBOE,PASS,CORE,PASS,76.5,2026-08-25,1.1,0.207,8,6.5,5.2,31.0,0.31,32.1,Financial Services,mature / stable,
@@ -61,7 +61,7 @@ COO,PASS,CORE,PASS,66.5,2026-11-23,1.1,0.216,6,3.12,3.8,6.7,0.3,16.7,Healthcare,
 COP,WATCH,CORE,WATCH,64.4,2026-08-25,1.1,0.121,7,3.37,4.5,11.3,0.36,19.2,,mature / stable,
 CPB,FAIL,NEW-IPO,FAIL/IPO,46.0,2026-11-18,1.1,0.175,6,1.54,9.3,2.6,1.94,10.8,Consumer Defensive,<3yr public history,Altman-Z 1.54 in distress zone (<1.81)
 CPRI,WATCH,DECLINING,WATCH/DECL,61.0,2026-11-30,1.1,0.669,8,3.5,0.8,1.0,17.75,2.2,Consumer Cyclical,revenue -4% YoY,
-CRM,PASS,CORE,PASS,70.9,2026-11-13,1.1,0.287,7,2.84,8.0,,0.29,21.5,Technology,mature / stable,
+CRM,PASS,CORE,PASS,66.7,2026-12-14,1.1,0.287,7,2.29,11.0,,0.29,21.5,Technology,mature / stable,
 CROX,PASS,DECLINING,PASS/DECL,67.1,2026-11-26,1.1,0.565,5,3.84,9.0,1.8,1.25,22.0,Consumer Cyclical,revenue -1% YoY,
 CRSP,FAIL,SPECULATIVE,FAIL/SPEC,39.7,2026-11-26,1.1,-0.094,2,6.15,-9.0,,0.11,,Healthcare,pre-commercial (minimal revenue),"Piotroski F-score 2/9 (<=2, fundamentally weak) | Gross profit <= 0 (not a viable business) | Burning cash and unprofitable (FCF<0 and NI<0)"
 CRWD,WATCH,SPECULATIVE,WATCH/SPEC,59.7,2026-11-26,1.1,0.324,4,20.16,0.6,-3.5,0.19,-6.1,Technology,pre-commercial (P/S 45),
@@ -150,7 +150,7 @@ MOH,WATCH,CORE,WATCH,50.2,2026-12-07,1.1,0.262,4,4.22,-5.7,4.1,0.97,1.8,,mature 
 MORN,PASS,CORE,PASS,75.0,2026-11-23,1.1,0.416,6,4.23,5.1,13.4,1.03,20.6,Financial Services,mature / stable,
 MOS,FAIL,CORE,FAIL,37.2,2026-11-26,1.1,0.078,7,1.88,-8.3,6.0,0.44,9.0,Basic Materials,mature / stable,
 MP,FAIL,SPECULATIVE,FAIL/SPEC,27.1,2026-11-26,1.1,-0.015,4,2.65,-5.2,-2.7,0.51,-64.6,Basic Materials,pre-commercial (P/S 28),Gross profit <= 0 (not a viable business) | Operating margin negative (-64.6%) and FCF not positive | Interest coverage -2.7x < 1.0x and FCF not positive | Burning cash and unprofitable (FCF<0 and NI<0)
-MPC,WATCH,DECLINING,WATCH/DECL,60.2,2026-11-13,1.1,0.119,7,3.78,4.2,6.0,1.98,4.3,Energy,revenue -4% YoY,
+MPC,WATCH,DECLINING,WATCH/DECL,61.3,2026-12-14,1.1,0.119,7,3.59,5.1,6.0,1.98,4.3,Energy,revenue -4% YoY,
 MPWR,PASS,GROWTH,PASS/GS,69.7,2026-11-26,1.1,0.367,5,55.38,1.1,25.0,0.01,26.1,Technology,"rev +26%/yr, profitable",
 MRNA,FAIL,SPECULATIVE,FAIL/SPEC,35.6,2026-11-26,1.1,0.085,4,15.22,-2.3,-275.8,0.15,-159.9,Healthcare,pre-commercial (P/S 46),Operating margin negative (-159.9%) and FCF not positive | Interest coverage -275.8x < 1.0x and FCF not positive | Burning cash and unprofitable (FCF<0 and NI<0)
 MRVL,PASS,GROWTH,PASS/GS,71.3,2026-11-26,1.1,0.188,8,9.97,1.2,16.0,0.33,16.3,Technology,"rev +42%/yr, profitable",
@@ -212,7 +212,7 @@ SMCI,FAIL,GROWTH,FAIL/GS,31.5,2026-11-26,1.1,0.141,2,3.32,-45.4,15.3,0.61,7.1,Te
 SNDK,PASS,NEW-IPO,PASS/IPO,98.2,2026-11-26,1.1,0.643,8,11.23,13.7,179.3,0.01,61.6,Technology,<3yr public history + high growth,
 SNPS,FAIL,CORE,FAIL,33.5,2026-11-30,1.1,0.113,3,3.1,1.6,4.1,0.5,13.0,Technology,mature / stable,
 SOFI,FAIL,GROWTH,FAIL/GS,24.9,2026-11-26,1.1,,2,,-23.5,,0.18,,Financial Services,"rev +38%/yr, not yet FCF-safe","Piotroski F-score 2/9 (<=2, fundamentally weak)"
-SPOT,PASS,CORE,PASS,75.8,2026-11-11,1.1,0.366,6,13.15,2.3,72.7,0.23,12.8,Communication Services,mature / stable,
+SPOT,PASS,CORE,PASS,75.7,2026-12-14,1.1,0.366,6,13.34,2.3,72.7,0.23,12.8,Communication Services,mature / stable,
 SRPT,FAIL,LEVERAGED,FAIL/LEV,35.0,2026-12-03,1.1,0.406,3,-1.07,-19.0,-17.4,0.91,-29.9,Healthcare,distress/leverage flag,Altman-Z -1.07 in distress zone (<1.81) | Operating margin negative (-29.9%) and FCF not positive | Interest coverage -17.4x < 1.0x and FCF not positive | Burning cash and unprofitable (FCF<0 and NI<0)
 STLD,WATCH,CORE,WATCH,57.3,2026-11-26,1.1,0.146,5,5.55,1.6,22.3,0.47,8.8,Basic Materials,mature / stable,
 STX,PASS,GROWTH,PASS/GS,84.1,2026-11-26,1.1,0.557,8,10.3,2.9,14.0,1.78,34.7,Technology,"rev +34%/yr, profitable",
