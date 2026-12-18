@@ -2144,7 +2144,9 @@ function applyFilters(base,sec,pul,dia,sco){
 function filtered(){
   let base = curSearch
     ? DATA.filter(d=>d.phase!=="retired").filter(d=>(d.t+" "+d.n).toLowerCase().includes(curSearch))
-    : DATA.filter(d=>d.phase===curAge || (curAge==="active" && (d.phase==="pending" || d.phase==="extended")))   // Active board shows Out of Range too (greyed) so every current signal is visible.filter(d=>curSetup==="all"||d.setup===curSetup).filter(d=>curQ==="all"||d.q==="pass")
+    // Active board shows Out of Range too (greyed) so every current signal is visible
+    : DATA.filter(d=>d.phase===curAge || (curAge==="active" && (d.phase==="pending" || d.phase==="extended")))
+          .filter(d=>curSetup==="all"||d.setup===curSetup).filter(d=>curQ==="all"||d.q==="pass")
           .filter(d=>curFresh==="all" || d.phase==="pending" || (curFresh==="fresh" ? ageWeeks(d)<4 : ageWeeks(d)>=4));
   base=applyFilters(base,fSector,fPulse,fDial,fScore);
   // newest signal first (what GJ asked for), then quality gate, then score
