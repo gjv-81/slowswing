@@ -11,6 +11,84 @@
 //     (it just defines POSTS; nothing else runs).
 const POSTS = [
   {
+    slug:'same-stock-four-times', cat:{label:'Case study', cls:'case'}, icon:'🔁', sample:false,
+    published:true,
+    author:'GJ Singh', date:'Dec 19, 2026', read:'5 min read',
+    title:`The same stock, four times`,
+    excerpt:`Zscaler has appeared on our board four times this year. The first time it was a wreck. The fourth time it was one of the strongest names in the market. Same model, same scoring method, four different setups.`,
+    body:`<style>
+.zspost table{border-collapse:collapse; width:100%; margin:20px 0; font-size:14.5px}
+.zspost th,.zspost td{padding:9px 12px; border-bottom:1px solid #e2e8f0; text-align:left}
+.zspost th{font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#64748b; font-weight:800}
+.zspost td.v{font-weight:700}
+.zspost .good{color:#166534; font-weight:800}
+.zspost .bad{color:#b91c1c; font-weight:800}
+.zspost .mut{color:#64748b; font-weight:600}
+.zspost .phx{color:#7c3aed; font-weight:800}
+.zspost .spr{color:#b45309; font-weight:800}
+.zspost .tscroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:20px 0}
+.zspost .tscroll table{margin:0; min-width:680px}
+.zspost td:nth-child(2),.zspost td:nth-child(3),.zspost td.mut{white-space:nowrap}
+@media (max-width:560px){.zspost th,.zspost td{padding:8px 9px; font-size:13.5px}}
+</style>
+<div class="zspost">
+  <p><b>Zscaler</b>&nbsp;<a class="tklink" data-nav="track">ZS</a> has qualified four times in 2026.</p>
+
+  <p>That is unusual, and what makes it interesting is not the number. It is that the four look nothing alike.</p>
+
+  <div class="tscroll">
+  <table>
+    <tr><th></th><th>Date</th><th>Setup</th><th>2 weeks</th><th>4 weeks</th><th>Peak within 12 weeks</th><th>Worst dip in those 4 weeks</th></tr>
+    <tr><td>1</td><td>20 Jul</td><td class="phx">Phoenix</td><td class="v good">+4.8%</td><td class="v good">+25.2%</td><td class="v good">+61.0% <span class="mut">(12 weeks)</span></td><td class="v bad">&minus;5.5%</td></tr>
+    <tr><td>2</td><td>14 Aug</td><td class="phx">Phoenix</td><td class="v bad">&minus;3.0%</td><td class="v">+0.9%</td><td class="v good">+41.0% <span class="mut">(10 weeks)</span></td><td class="v bad">&minus;16.2%</td></tr>
+    <tr><td>3</td><td>8 Sep</td><td class="phx">Phoenix</td><td class="v good">+26.9%</td><td class="v good">+28.2%</td><td class="v good">+61.7% <span class="mut">(7 weeks)</span></td><td class="v bad">&minus;3.9%</td></tr>
+    <tr><td>4</td><td>8 Dec</td><td class="spr">Sprinter</td><td class="mut">too early</td><td class="mut">too early</td><td class="v">+6.9% <span class="mut">so far</span></td><td class="v bad">&minus;9.9% <span class="mut">so far</span></td></tr>
+  </table>
+  </div>
+
+  <p>The peak is the highest the price reached. It is not a return anyone earned, because nobody sells at the top.</p>
+
+  <h2>What changed between the first and the fourth</h2>
+
+  <p>In July, ZS was a damaged stock. It had been cut in half. The model picked it up as a <span class="phx">Phoenix</span>, which is our setup for good companies the market has marked down and forgotten.</p>
+
+  <p>It picked it up twice more on the way back, in August and September, as the recovery built.</p>
+
+  <p>Then came something our model cannot see. On 23 November, CrowdStrike agreed to buy Zscaler in an all-stock deal. ZS rose about 18% that day.</p>
+
+  <p>Since then ZS has not traded on its own story. Each ZS share is due to become 1.135 CrowdStrike shares, so ZS now moves with CrowdStrike.</p>
+
+  <p>On 3 December, <b>Zscaler</b>&nbsp;<a class="tklink" data-nav="track">ZS</a> made a new high for the year. CrowdStrike rose more than 13% that day, and ZS rose with it.</p>
+
+  <p>Five days later the model flagged it again. This time not as a Phoenix. There was nothing marked down about it any more. It qualified as a <span class="spr">Sprinter</span>, our setup for strong stocks near their highs, which only adds a name after its first real pause.</p>
+
+  <p>The July position is now up about <b>90%</b>. Part of that is the takeover premium.</p>
+
+  <h2>The part worth sitting with</h2>
+
+  <p>Look at row two.</p>
+
+  <p>The August signal went nowhere for a month. Up 0.9% at four weeks, and down 16% at its worst along the way. Anyone judging it after a month would have called it a failure.</p>
+
+  <p>Its peak came ten weeks in, at <b>+41%</b>.</p>
+
+  <p>Three of the four moved quickly. One did nothing for a month and then did everything. We have no way of telling those apart on the day a name appears, and neither does anyone else.</p>
+
+  <h2>What this actually shows</h2>
+
+  <p>Our setups are not three separate products. They are three stages of the same thing.</p>
+
+  <p>Phoenix finds a company the market has given up on. Sprinter finds one the market has already re-rated. ZS was both, five months apart, and the model made no judgement about the company in between. It only ever reacted to how the price behaved.</p>
+
+  <p>That is also its blind spot. In December the price was strong because of a takeover, and the model had no way of knowing that. A stock under an agreed deal follows the buyer, not its own chart. So we have taken ZS out of future scans. The fourth entry stays on the record, as every signal does.</p>
+
+  <p>The fourth one is nine days old and down 9.9% at its worst already. It may well not work. We are not writing this because the Sprinter entry has proved anything. We are writing it because one name happened to show the whole ladder inside a single year, and that does not come along often.</p>
+
+  <p>We wrote about <b>Zscaler</b>&nbsp;<a class="tklink" data-nav="track">ZS</a> here once before, back in September, when the question was whether a good setup survives earnings. It did.</p>
+</div>`,
+    foot:`Educational research, not advice. Figures are from our live paper record as of 18 December 2026. Peaks are levels the price touched at its high, not returns anyone earned. These are open positions and the numbers will change. CrowdStrike agreed to acquire Zscaler on 23 November 2026; the deal has not closed. ZS carries a Watch grade on our quality gate, not High-Quality. The Slow Swing is not a broker-dealer or investment adviser.`
+  },
+  {
     slug:'spy-200-day-bounce', cat:{label:'Note', cls:'note'}, icon:'📊', sample:false,
     published:true,
     author:'GJ Singh', date:'Nov 29, 2026', read:'7 min read',
