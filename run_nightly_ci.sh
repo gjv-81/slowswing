@@ -38,6 +38,9 @@ R2_BUCKET="${R2_BUCKET:-sts-state}"
 PREFIX_DOWN="live"                                   # state always comes from the real run
 PREFIX_UP=$([ "$PUBLISH" = "1" ] && echo "live" || echo "shadow")
 export EOD_PROVIDER="${EOD_PROVIDER:-marketstack}"
+# Marketstack allowance for the usage counter (ms_usage.py): 50,000 calls a month since 2026-12-19
+# ($306/yr plan; was Basic 10,000). The counter warns on Telegram at 75 / 90 / 100% of this.
+export MARKETSTACK_QUOTA="${MARKETSTACK_QUOTA:-50000}"
 export PYTHONUNBUFFERED=1
 
 log()  { echo "$*" | tee -a "$LOG"; }
