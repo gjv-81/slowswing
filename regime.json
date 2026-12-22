@@ -1,22 +1,22 @@
 {
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-22",
   "spy": {
-    "price": 731.48,
+    "price": 728.7,
     "dial": "RED",
-    "stretch": -0.1,
+    "stretch": -0.5,
     "pctile": 9,
-    "atr_dist": -0.0
+    "atr_dist": -0.3
   },
   "qqq": {
-    "price": 677.99,
+    "price": 669.19,
     "dial": "RED",
-    "stretch": -1.3,
-    "pctile": 9,
-    "atr_dist": -0.5
+    "stretch": -2.4,
+    "pctile": 8,
+    "atr_dist": -1.0
   },
   "dial": "RED",
   "state": "RED",
   "pctile": 9,
-  "stretch": -0.1,
+  "stretch": -0.5,
   "take": "The S&P 500 is below its long-term trend \u2014 reduce size and lean on the highest-quality names. Context, not a forecast."
 }
