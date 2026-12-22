@@ -413,6 +413,7 @@
   .whatmeans{font-size:12.5px; color:var(--muted); margin-top:14px; padding-top:13px; border-top:1px dashed var(--line2)}
   .card-sc{margin-top:10px; font-size:11px; color:var(--muted); font-weight:600; letter-spacing:.01em}
   .newflag.pend{background:#f59e0b; color:#3a2200}
+  .newflag.again{background:#e2e8f0; color:#334155}
   .pendnote{font-size:11px; color:#b45309; font-weight:700; white-space:nowrap}
   .birflag{display:inline-block; font-size:9.5px; font-weight:700; letter-spacing:.02em; color:#0c4a6e; background:#e0f2fe; border:1px solid #bae6fd; padding:1px 6px; border-radius:999px; vertical-align:middle; position:relative; top:-1px; white-space:nowrap; cursor:help}   /* 2026-10-29: "Back in range" — information, not a recommendation (neutral blue, never green) */
   .card-sc.pending{background:#fff7e6; color:#7c4a03; border:1px solid #fcd58a; border-radius:8px; padding:7px 10px}
@@ -2104,6 +2105,8 @@ function isNew(dateStr){ return dateStr && dateStr!=="—" && dval(dateStr) >= N
 const EXT_PCT = 5;   // Active = current price within +5% of the setup (or below); Out of Range = more than +5% above
 function extPct(d){ return (d.pe && d.pc!=null) ? (d.pc/d.pe-1)*100 : 0; }
 function birBadge(d){ return d.bir ? ` <span class="birflag" title="Popped +5% on ${d.t5d||"its first days"}, then closed back below +5% of the setup price. The setup conditions are unchanged.">↩ Back in range</span>` : ''; }   // 2026-10-29: narrow rule — day 1–2 pop that closed back stays Active, judged by its close
+// A stock already live on the board that qualifies again gets a second row; tag the newer one so the pair reads as two signals, not a duplicate.
+function againBadge(d){ if(d.phase==="retired") return ''; const mine=d.phase==="pending"?Infinity:dval(d.date); const older=DATA.some(x=>x!==d && x.t===d.t && x.phase!=="retired" && x.phase!=="pending" && dval(x.date)<mine); return older ? ' <span class="newflag again" title="This stock is already on the board from an earlier signal. This row is a new, separate signal; the earlier row stays, with its own figures.">2ND SIGNAL</span>' : ''; }
 function newBadge(d){ if(d.phase==="pending") return ' <span class="newflag pend" title="Qualified after tonight\'s close — enters at the next open. No price yet.">PENDING</span>'; return (isNew(d.date) ? ' <span class="newflag">NEW</span>' : '') + birBadge(d); }
 function defDir(k){ return ["score","date","pe","pc","chg","mfe","mae","wk2","wk4","wk12","md4"].includes(k) ? -1 : 1; }   // dt5/dt10: ascending = fastest first
 // Age of a setup in weeks since the signal (sessions / 5), measured to the feed date.
@@ -2169,7 +2172,7 @@ function cardsHTML(items){
     return pre+`
     <div class="card ${d.q==="pass"?"premium":""}${d.phase==="extended"?" oor":""}" style="animation-delay:${delay}ms">
       ${d.q==="pass" ? '<span class="gem">💎 High-Quality</span>' : ''}
-      <div class="top"><div><div class="tkr" data-ticker="${d.t}" title="Click for the % move chart">${d.t}${newBadge(d)}</div><div class="co">${d.n}${earnBadge(d)}</div>${(d.pc!=null||d.chg!=null)?`<div class="cardpx">${d.pc!=null?money(d.pc)+' ':''}${d.chg!=null?chgCell(d.chg):''}</div>`:""}</div>
+      <div class="top"><div><div class="tkr" data-ticker="${d.t}" data-added="${d.date||''}" title="Click for the % move chart">${d.t}${newBadge(d)}${againBadge(d)}</div><div class="co">${d.n}${earnBadge(d)}</div>${(d.pc!=null||d.chg!=null)?`<div class="cardpx">${d.pc!=null?money(d.pc)+' ':''}${d.chg!=null?chgCell(d.chg):''}</div>`:""}</div>
         <span class="setuptag ${d.setup}">${setupLabel}</span></div>
       ${d.phase==="extended"?'<div style="margin:-4px 0 8px"><span class="oor-tag">📈 Out of range · has run +5%</span></div>':''}
       <div class="row">
@@ -2202,7 +2205,7 @@ function listHTML(items){
     const setupLabel=SETUP_LABEL[d.setup]||d.setup;
     return pre+`
       <tr class="${d.q==="pass"?"premium":""}${d.phase==="extended"?" oor":""}">
-        <td><div class="lt-tkr" data-ticker="${d.t}" title="Click for the % move chart">${d.t}${newBadge(d)}</div><div class="lt-co">${d.n}${earnBadge(d)}</div></td>
+        <td><div class="lt-tkr" data-ticker="${d.t}" data-added="${d.date||''}" title="Click for the % move chart">${d.t}${newBadge(d)}${againBadge(d)}</div><div class="lt-co">${d.n}${earnBadge(d)}</div></td>
         <td class="lt-sector">${shortSector(d.sector)}</td>
         <td><span class="lt-set ${d.setup}">${setupLabel}</span></td>
         <td><span class="lt-score">${d.score.toFixed(1)}</span></td>
@@ -2614,7 +2617,7 @@ function renderTrack(){
     const setupLabel=SETUP_LABEL[d.setup]||d.setup;
     const qsym=d.q==="pass"?"💎":"◆";
     return `<tr data-row="${d.t}">
-      <td><div class="lt-tkr" data-ticker="${d.t}" title="Click for the % move chart">${d.t}</div><div class="lt-co">${d.n}</div></td>
+      <td><div class="lt-tkr" data-ticker="${d.t}" data-added="${d.date||''}" title="Click for the % move chart">${d.t}</div><div class="lt-co">${d.n}</div></td>
       <td class="lt-sector">${shortSector(d.sector)}</td>
       <td><span class="lt-set ${d.setup}">${setupLabel}</span></td>
       <td><span class="lt-q ${d.q}">${qsym}</span></td>
@@ -3180,7 +3183,7 @@ function openChart(d){
 }
 document.addEventListener('click', e=>{
   const tk=e.target.closest('[data-ticker]');
-  if(tk){ const d=DATA.find(x=>x.t===tk.dataset.ticker); if(d) openChart(d); return; }
+  if(tk){ const d=DATA.find(x=>x.t===tk.dataset.ticker && (x.date||'')===(tk.dataset.added||'')) || DATA.find(x=>x.t===tk.dataset.ticker); if(d) openChart(d); return; }   // a stock can have several rows (re-qualified, or several retired): open the one clicked
   if(e.target.closest('[data-video]')){ openExplainer(); }
 });
 

@@ -78,7 +78,9 @@ MIN_ENTRY_PRICE = 50.0                        # SITE SPEC (2026-09-29): no names
                                               # entry — the universe promise made to users
                                               # ("no small caps, nothing under $50"). Universe is
                                               # S&P 500/400 so mid/large-cap by construction.
-DEDUPE_TICKERS = True                          # one row per ticker (a ticker can be entered twice: original + re-qual)
+DEDUPE_TICKERS = False                         # GJ, 2026-12-21: show EVERY live entry. A stock that re-qualifies keeps its earlier row
+                                               # (with its real figures) and gets a second row for the new signal. Was True (newest row only),
+                                               # which made ISRG's Nov 30 row vanish the night it re-qualified.
 DEDUPE_KEEP = "recent"                         # which entry wins: "recent" (freshest) | "score" (strongest) | "first" (original)
 
 EXTENDED_THRESHOLD = 0.05                     # >+5% past entry => "extended" board
