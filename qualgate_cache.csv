@@ -106,6 +106,7 @@ GIS,FAIL,DECLINING,FAIL/DECL,44.1,2026-12-22,1.1,0.206,5,2.02,10.0,1.7,1.89,15.2
 GLOB,WATCH,CORE,WATCH,59.9,2026-11-26,1.1,0.259,4,2.58,9.8,4.7,0.23,9.4,Technology,mature / stable,
 GLW,PASS,CORE,PASS,65.2,2026-11-26,1.1,0.181,7,4.41,1.6,7.1,0.79,14.6,Technology,mature / stable,
 GNRC,PASS,DECLINING,PASS/DECL,67.7,2026-11-26,1.1,0.289,6,4.4,2.2,3.8,0.57,6.9,Industrials,revenue -2% YoY,
+GPN,FAIL,LEVERAGED,FAIL/LEV,45.1,2026-12-23,1.1,0.105,5,1.01,8.6,2.9,0.96,19.1,Industrials,distress/leverage flag,Altman-Z 1.01 in distress zone (<1.81)
 GTLB,PASS,GROWTH,PASS/GS,67.0,2026-11-26,1.1,0.484,4,6.7,3.0,-1.5,0.0,-7.4,Technology,"rev +26%/yr, not yet FCF-safe",
 HAL,WATCH,NEW-IPO,WATCH/IPO,54.8,2026-08-25,1.1,0.139,4,3.46,5.9,6.0,0.78,13.9,Energy,<3yr public history,
 HOOD,FAIL,GROWTH,FAIL/GS,33.7,2026-11-26,1.1,0.098,4,1.68,2.7,,1.27,46.8,Financial Services,"rev +52%/yr, profitable",
@@ -155,6 +156,7 @@ MPC,WATCH,DECLINING,WATCH/DECL,61.3,2026-12-14,1.1,0.119,7,3.59,5.1,6.0,1.98,4.3
 MPWR,PASS,GROWTH,PASS/GS,69.7,2026-11-26,1.1,0.367,5,55.38,1.1,25.0,0.01,26.1,Technology,"rev +26%/yr, profitable",
 MRNA,FAIL,SPECULATIVE,FAIL/SPEC,35.6,2026-11-26,1.1,0.085,4,15.22,-2.3,-275.8,0.15,-159.9,Healthcare,pre-commercial (P/S 46),Operating margin negative (-159.9%) and FCF not positive | Interest coverage -275.8x < 1.0x and FCF not positive | Burning cash and unprofitable (FCF<0 and NI<0)
 MRVL,PASS,GROWTH,PASS/GS,71.3,2026-11-26,1.1,0.188,8,9.97,1.2,16.0,0.33,16.3,Technology,"rev +42%/yr, profitable",
+MSFT,PASS,CORE,PASS,71.2,2026-12-23,1.1,0.297,6,8.33,2.0,55.4,0.13,46.8,Technology,mature / stable,
 MSTR,FAIL,SPECULATIVE,FAIL/SPEC,14.6,2026-11-26,1.1,0.005,3,1.83,-66.4,-84.1,0.16,-8.6,Technology,pre-commercial (P/S 71),Operating margin negative (-8.6%) and FCF not positive | Interest coverage -84.1x < 1.0x and FCF not positive | Burning cash and unprofitable (FCF<0 and NI<0)
 MTZ,WATCH,NEW-IPO,WATCH/IPO,63.5,2026-11-26,1.1,0.181,8,3.31,2.3,4.0,0.86,4.6,Industrials,<3yr public history,
 MU,PASS,GROWTH,PASS/GS,96.2,2026-11-26,1.1,0.549,8,10.81,8.6,941.3,0.04,74.6,Technology,"rev +256%/yr, profitable",
@@ -222,6 +224,7 @@ TCOM,FAIL,LEVERAGED,FAIL/LEV,63.5,2026-12-21,1.1,0.188,7,1.49,51.0,46.8,0.18,27.
 TEAM,PASS,GROWTH,PASS/GS,73.2,2026-11-26,1.1,0.913,7,3.89,3.6,1.4,1.16,0.2,Technology,"rev +26%/yr, not yet FCF-safe",
 TECH,PASS,DECLINING,PASS/DECL,78.6,2026-11-23,1.1,0.309,7,16.02,2.3,26.0,0.14,22.4,Healthcare,revenue -0% YoY,
 TER,PASS,NEW-IPO,PASS/IPO,76.2,2026-11-26,1.1,0.444,6,16.09,1.4,96.4,0.1,21.6,Technology,<3yr public history,
+TM,FAIL,LEVERAGED,FAIL/LEV,47.4,2026-12-23,1.1,0.08,6,1.26,68.9,86.5,1.08,7.4,Consumer Cyclical,distress/leverage flag,Altman-Z 1.26 in distress zone (<1.81)
 TME,PASS,CORE,PASS,65.6,2026-11-27,1.1,0.142,7,1.87,54.9,109.8,0.05,29.6,,mature / stable,
 TOST,PASS,CORE,PASS,85.1,2026-11-26,1.1,0.507,7,13.87,3.1,6.0,0.01,4.9,Technology,mature / stable,
 TRI,PASS,CORE,PASS,75.6,2026-11-26,1.1,0.316,7,6.16,4.3,11.6,0.2,26.6,Industrials,mature / stable,
